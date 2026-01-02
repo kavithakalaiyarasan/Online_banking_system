@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box; 
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; 
+}
+.container {
+  height:550px;
+  width: 100%;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container-back-img {
+  position: fixed;      
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.container-back-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     
+  display: block;
+}
+
+
+.message {
+  color: red;
+  font-size: 1rem;
+  margin-top: 10px;
+  text-align: center;
+}
+/* Card styling */
+.card {
+  background-color: white;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Card title */
+.card_title h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+/* Form container */
+.form form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input fields */
+.form input {
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid black;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form input:focus {
+  border-color: #ccc;
+  outline: none;
+}
+
+/* Login button */
+.form button {
+  padding: 12px;
+  background-color: green;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.form button:hover {
+  background-color: darkgreen;
+}
+
+/* Terms text */
+.card_terms {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: black;
+}
+
+.card_terms a {
+  color: rgb(5, 52, 240);
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.card_terms a:hover {
+  text-decoration: underline;
+}

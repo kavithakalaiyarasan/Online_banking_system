@@ -1,0 +1,51 @@
+<div class="account-container">
+    <h3 class="account-header">Deposit Funds</h3>
+
+    @if (successMessage) {
+        <div class="success-message" [style.color]="'green'">{{ successMessage }}</div>
+    }
+
+    @if (errorMessage) {
+        <div class="error-message" [style.color]="'red'">{{ errorMessage }}</div>
+    }
+
+    <form class="account-form" [formGroup]="depositForm" (ngSubmit)="handleSubmit()">
+        
+        <label class="account-label">Account Number: <span class="required-icon">*</span></label>
+        <input
+            formControlName="accountNumber"
+            type="text"
+            class="account-input"
+            placeholder="Enter your account number"
+        />
+        @if (depositForm.controls['accountNumber'].invalid && depositForm.controls['accountNumber'].touched) {
+            <div class="error-message">Account number is required.</div>
+        }
+
+        <label class="account-label">Deposit Amount: <span class="required-icon">*</span></label>
+        <input
+            formControlName="depositAmount"
+            type="number"
+            class="account-input"
+            placeholder="Enter amount to deposit"
+            min="0.01"
+        />
+        @if (depositForm.controls['depositAmount'].invalid && depositForm.controls['depositAmount'].touched) {
+            <div class="error-message">
+                @if (depositForm.controls['depositAmount'].errors?.['required']) {
+                    Deposit amount is required.
+                } @else if (depositForm.controls['depositAmount'].errors?.['min']) {
+                    Deposit amount must be greater than zero.
+                }
+            </div>
+        }
+
+        <button type="submit" class="account-button" [disabled]="depositForm.invalid || isLoading">
+            @if (isLoading) {
+                Processing...
+            } @else {
+                Deposit
+            }
+        </button>
+    </form>
+</div>

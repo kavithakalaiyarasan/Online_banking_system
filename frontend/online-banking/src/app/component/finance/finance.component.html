@@ -1,0 +1,98 @@
+<div class="finance-container">
+  <h2>Personal Finance Management</h2>
+
+  <section class="section">
+    <h3>Add Expense</h3>
+    <form [formGroup]="expenseForm" (ngSubmit)="addExpense()">
+      
+      <input 
+        class="input" 
+        formControlName="desc" 
+        placeholder="Description" 
+        type="text"
+      />
+      @if (expenseControls['desc'].invalid && expenseControls['desc'].touched) {
+          <div class="error-message">Description is required.</div>
+      }
+
+      <input 
+        class="input" 
+        formControlName="amount" 
+        type="number" 
+        placeholder="Amount" 
+        min="0.01"
+      />
+      @if (expenseControls['amount'].invalid && expenseControls['amount'].touched) {
+        <div class="error-message">Valid amount is required.</div>
+      }
+      
+      <button class="button" type="submit" [disabled]="expenseForm.invalid">Add</button>
+    </form>
+  </section>
+  
+  <hr>
+
+  <section class="section">
+    <h3>Expenses</h3>
+    @if (expenses.length === 0) {
+      <p>No expenses recorded yet.</p>
+    } @else {
+      <ul class="list">
+        @for (e of expenses; track e.id) {
+          <li class="list-item">
+            {{ e.description }} — <strong>${{ e.amount }}</strong> 
+            (on {{ e.date }})
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <hr>
+
+  <section class="section">
+    <h3>Set Financial Goal</h3>
+    <form [formGroup]="goalForm" (ngSubmit)="addGoal()">
+      
+      <input 
+        class="input" 
+        formControlName="goalName" 
+        placeholder="Goal Name" 
+        type="text"
+      />
+      @if (goalControls['goalName'].invalid && goalControls['goalName'].touched) {
+          <div class="error-message">Goal name is required.</div>
+      }
+
+      <input 
+        class="input" 
+        formControlName="goalTarget" 
+        type="number" 
+        placeholder="Target Amount" 
+        min="1"
+      />
+      @if (goalControls['goalTarget'].invalid && goalControls['goalTarget'].touched) {
+        <div class="error-message">A target amount (min 1) is required.</div>
+      }
+      
+      <button class="button" type="submit" [disabled]="goalForm.invalid">Add Goal</button>
+    </form>
+  </section>
+
+  <hr>
+
+  <section class="section">
+    <h3>Goals</h3>
+    @if (goals.length === 0) {
+      <p>No goals set yet.</p>
+    } @else {
+      <ul class="list">
+        @for (g of goals; track g.id) {
+          <li class="list-item">
+            {{ g.name }} — Target: <strong>${{ g.targetAmount }}</strong>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

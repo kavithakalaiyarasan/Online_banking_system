@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="container-back-img">
+        <img src="background_image.jpg">
+
+    </div>
+    
+    <div class="card">
+        <div class="card_title">
+            <h2>Login</h2>
+        </div>
+        <div class="form">
+            <form (ngSubmit)="handleLogin()">
+                <input 
+                    type="text" 
+                    placeholder="Username" 
+                    name="username"
+                    #usernameInput="ngModel"
+                    required
+                    [(ngModel)]="username" 
+                    (ngModelChange)="onInputChange()"
+                />
+                <input 
+                    type="password" 
+                    placeholder="Password" 
+                    name="password"
+                    #passwordInput="ngModel"
+                    required
+                    [(ngModel)]="password"
+                    (ngModelChange)="onInputChange()"
+                />
+                <button type="submit">Login</button>
+            </form>
+            
+            @if (submitted && message) {
+              <p class="message">{{ message }}</p>
+            }
+        </div>
+        
+        <div class="card_terms">
+            <span>
+                Don't have an account yet? 
+                <a [routerLink]="['/signup']">Signup Here</a>
+            </span>
+        </div>
+    </div>
+</div>

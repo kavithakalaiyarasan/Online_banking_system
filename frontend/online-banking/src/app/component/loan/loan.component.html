@@ -1,0 +1,64 @@
+<div class="loan-container">
+  <h1 class="loan-title">Personal Loans</h1>
+
+  <form [formGroup]="loanForm" (ngSubmit)="handleApplyLoan()" className="loan-form">
+    <h2>Apply for a Loan</h2>
+
+    <div class="form-group">
+      <label>Amount:</label>
+      <input
+        formControlName="amount"
+        type="number"
+        min="1000"
+        class="input"
+      />
+      @if (loanForm.controls['amount'].invalid && loanForm.controls['amount'].touched) {
+        <div class="error-message">Amount must be at least 1,000.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Term (months):</label>
+      <input
+        formControlName="term"
+        type="number"
+        min="6"
+        max="60"
+        class="input"
+      />
+      @if (loanForm.controls['term'].invalid && loanForm.controls['term'].touched) {
+        <div class="error-message">Term must be between 6 and 60 months.</div>
+      }
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="loanForm.invalid || isSubmitting">
+      @if (isSubmitting) {
+        Submitting...
+      } @else {
+        Apply
+      }
+    </button>
+  </form>
+
+  <hr>
+
+  <div class="loan-list">
+    <h2>Your Loans</h2>
+    
+    @if (isLoadingLoans) {
+      <p class="loading-state">Loading loan history...</p>
+    } @else if (loans.length === 0) {
+      <p class="empty-state">No loans found.</p>
+    } @else {
+      <ul>
+        @for (loan of loans; track loan.id) {
+          <li class="loan-item">
+            Amount: <strong>${{ loan.amount }}</strong> | 
+            Term: <strong>{{ loan.term }}</strong> months | 
+            Status: <strong>{{ loan.status }}</strong>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

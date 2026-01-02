@@ -1,0 +1,17 @@
+<div class="banking-wrapper">
+  <h2 class="banking-header">Banking Operations</h2>
+  
+  <div class="operations-container">
+    
+    @for (op of operations; track op.id) {
+      <div
+        class="operation-card"
+        (click)="handleClick(op.route)" 
+      >
+        <img [src]="op.iconPath" alt="{{ op.title }} Icon" class="operation-icon" />
+        {{ op.title }}
+      </div>
+    }
+    
+  </div>
+</div>

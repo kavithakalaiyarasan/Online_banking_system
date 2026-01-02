@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <a [routerLink]="['/home']" class="nav-link">Home</a>
+    <a [routerLink]="['/about']" class="nav-link">About</a>
+    <a [routerLink]="['/services']" class="nav-link">Services</a>
+  </div>
+  
+  <div class="nav-right">
+    <a href="#" (click)="handleLogout($event)" class="nav-link logout-link">
+      Logout
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,43 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-y: hidden; 
+}
+.home-container {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    color: #170000; 
+    background: radial-gradient(rgb(245 238 245), #ee07e2); 
+}
+
+.text-content {
+    flex: 1;
+    padding-right: 40px;
+    text-align: left;
+}
+
+.header {
+    font-size: 2.5em;
+    font-weight: 500;
+    font-size: 50px;
+}
+
+.sub-header {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.home-back-img {
+    flex: 1;
+    max-width: 50%;
+    height: auto;
+    display: block;
+    padding-top: 30px;
+    overflow: hidden;
+}
+

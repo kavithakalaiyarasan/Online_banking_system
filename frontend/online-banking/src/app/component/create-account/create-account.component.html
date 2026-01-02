@@ -1,0 +1,76 @@
+<div class="account-container">
+    <h3 class="account-header">Create New Account</h3>
+
+    @if (successMessage) {
+        <div class="success-message">
+            {{ successMessage }}<br />
+            <strong>Account Number:</strong> {{ accountNumber }}
+        </div>
+    }
+
+    <form class="account-form" [formGroup]="accountForm" (ngSubmit)="handleSubmit()">
+        
+        <label class="account-label">Full Name: <span class="required-icon">*</span></label>
+        <input
+            formControlName="name"
+            type="text"
+            class="account-input"
+            placeholder="Enter your full name"
+        />
+        @if (accountForm.controls['name'].invalid && accountForm.controls['name'].touched) {
+            <div class="error-message">Full Name is required.</div>
+        }
+
+        <label class="account-label">Mobile Number: <span class="required-icon">*</span></label>
+        <input
+            formControlName="mobile"
+            type="number"
+            class="account-input"
+            placeholder="Enter your phone number"
+        />
+        @if (accountForm.controls['mobile'].invalid && accountForm.controls['mobile'].touched) {
+            <div class="error-message">A valid mobile number is required.</div>
+        }
+
+        <label class="account-label">Email: <span class="required-icon">*</span></label>
+        <input
+            formControlName="email"
+            type="email"
+            class="account-input"
+            placeholder="Enter your email"
+        />
+        @if (accountForm.controls['email'].invalid && accountForm.controls['email'].touched) {
+            <div class="error-message">A valid email is required.</div>
+        }
+
+        <label class="account-label">Initial Deposit: <span class="required-icon">*</span></label>
+        <input
+            formControlName="deposit"
+            type="number"
+            class="account-input"
+            placeholder="Enter initial deposit amount"
+            min="1000"
+        />
+        @if (accountForm.controls['deposit'].invalid && accountForm.controls['deposit'].touched) {
+            <div class="error-message">Initial Deposit must be at least 1000.</div>
+        }
+
+        <label class="account-label">Account Type: <span class="required-icon">*</span></label>
+        <select
+            formControlName="type"
+            class="account-input"
+        >
+            <option value="" disabled>-- Select account type --</option>
+            <option value="savings">Savings</option>
+            <option value="salary">Salary</option>
+            <option value="general">General</option>
+        </select>
+        @if (accountForm.controls['type'].invalid && accountForm.controls['type'].touched) {
+            <div class="error-message">Account Type is required.</div>
+        }
+
+        <button type="submit" class="account-button" [disabled]="accountForm.invalid">
+            Create Account
+        </button>
+    </form>
+</div>

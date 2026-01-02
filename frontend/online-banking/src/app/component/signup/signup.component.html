@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="container-back-img">
+         <img src="background_image.jpg">
+    </div>
+    
+    <div class="card">
+        <div class="card_title">
+            <h2>Signup</h2>
+        </div>
+        <div class="form">
+            <form [formGroup]="signupForm" (ngSubmit)="handleSignup()">
+                
+                <input 
+                    type="text" 
+                    placeholder="Username" 
+                    formControlName="username"
+                    required
+                />
+                
+                <input 
+                    type="email" 
+                    placeholder="Email" 
+                    formControlName="email"
+                    required
+                />
+                
+                <input 
+                    type="password" 
+                    placeholder="Password" 
+                    formControlName="password"
+                    required
+                />
+                
+                <button type="submit" [disabled]="signupForm.invalid">Sign Up</button>
+            </form>
+            
+            @if (submitted && message) {
+              <p class="message">{{ message }}</p>
+            }
+        </div>
+        
+        <div class="card_terms">
+            <span>
+                Already have an account? 
+                <a [routerLink]="['/']">Login Here</a>
+            </span>
+        </div>
+    </div>
+</div>
